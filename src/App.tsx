@@ -1,18 +1,47 @@
-import { useState } from "react"
+import { useState, type FormEvent } from "react"
 import "./App.css"
-import { SampleButton } from "./components/SampleButton"
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [familyName, setFamilyName] = useState("")
+  const [givenName, setGivenName] = useState("")
+  const [fullName, setFullName] = useState("")
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setFullName(`${familyName.trim()}${givenName.trim()}`)
+  }
 
   return (
-    <>
-      <h1>JS26 Vite</h1>
-      <button onClick={() => setCount(count + 1)}>Count up</button>
-      <p>Count: {count}</p>
-      <h2 className={count > 10 ? "red" : ""}>React Hello World</h2>
-      <SampleButton text="Click Me!" />
-    </>
+    <main className="name-app">
+      <form className="name-form" onSubmit={handleSubmit}>
+        <label htmlFor="family-name">姓</label>
+
+        <input
+          id="family-name"
+          type="text"
+          value={familyName}
+          onChange={(event) => setFamilyName(event.target.value)}
+          required
+        />
+        <br />
+        <label htmlFor="given-name">名</label>
+        <input
+          id="given-name"
+          type="text"
+          value={givenName}
+          onChange={(event) => setGivenName(event.target.value)}
+          required
+        />
+        <br />
+        <button type="submit">送信</button>
+      </form>
+
+      {fullName && (
+        <p className="name-result" aria-live="polite">
+          {fullName}
+        </p>
+      )}
+    </main>
   )
 }
 
